@@ -198,7 +198,7 @@ jobs:
         working-directory: sdk
         run: |
           cp feeds.conf.default feeds.conf
-          ./scripts/feeds update luci packages
+          ./scripts/feeds update base luci packages
           ./scripts/feeds install -a
 
       - name: Prepare local packages
