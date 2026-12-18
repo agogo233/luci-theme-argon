@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build and publish (empty = latest tag)'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -27,12 +33,33 @@ jobs:
       apk_i18n_version: ${{ steps.version.outputs.apk_i18n_version }}
       ipk_i18n_version: ${{ steps.version.outputs.ipk_i18n_version }}
       docs_branch: ${{ steps.branch.outputs.name }}
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Select tag to build
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            tag="$REF_NAME"
+          else
+            tag="$(git describe --tags --abbrev=0)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Resolve release version
         id: version
-        run: python3 .github/scripts/release_metadata.py "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: python3 .github/scripts/release_metadata.py "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
 
       - name: Select documentation branch
         id: branch
@@ -61,6 +88,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          ref: ${{ needs.metadata.outputs.tag }}
 
       - name: Install build dependencies
         run: |
@@ -339,8 +367,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
+          tag_name: ${{ needs.metadata.outputs.tag }}
+          name: ${{ needs.metadata.outputs.tag }}
           body_path: ${{ needs.metadata.outputs.prerelease == 'true' && '.github/release-preview.md' || '.github/release-installation.md' }}
           prerelease: ${{ needs.metadata.outputs.prerelease == 'true' }}
           make_latest: ${{ needs.metadata.outputs.prerelease == 'true' && 'false' || 'true' }}
@@ -366,7 +394,7 @@ jobs:
         run: |
           export RELEASE_DATE="$(TZ='${{ env.TZ }}' date +%Y.%m.%d)"
           export PKG_RELEASE_DATE="$(TZ='${{ env.TZ }}' date +%Y%m%d)"
-          bash .github/scripts/update_release_docs.sh "${GITHUB_REF_NAME}"
+          bash .github/scripts/update_release_docs.sh "${{ needs.metadata.outputs.tag }}"
 
       - name: Commit updated docs
         env:
@@ -380,5 +408,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Makefile compat/luci-app-argon-config/Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md
-          git commit -m "docs: sync release notes for ${GITHUB_REF_NAME}"
+          git commit -m "docs: sync release notes for ${{ needs.metadata.outputs.tag }}"
           git push origin "HEAD:${DOCS_BRANCH}"
