@@ -10,8 +10,8 @@
 - Prevent NSS load and temperature readings from being clipped on narrow screens. The status overview now puts minimum, average and maximum readings on separate lines when space is limited, keeping each label with its value ([#752](https://github.com/jerrykuku/luci-theme-argon/issues/752)).
 - Restore white text on OpenClash primary buttons and selected tabs in light mode ([#753](https://github.com/jerrykuku/luci-theme-argon/issues/753)).
 
-使用 v3.1.0 或更高版本的用户可在 **系统 → Argon 主题设置 → 主题更新** 中检查并安装本版。
+使用固件原生 APK 或 OPKG 包管理器安装本版。
 
-From v3.1.0 or later, open **System → Argon Config → Theme updates** to check for and install this release.
+Install this release with your firmware's native APK or OPKG package manager.
 
 [中文安装说明](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.2/README_ZH.md#安装) · [English installation guide](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.2/README.md#install)

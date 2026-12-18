@@ -14,9 +14,9 @@
 - Prevent NSS load and temperature readings from being clipped on narrow screens. The status overview now puts minimum, average and maximum readings on separate lines when space is limited, keeping each label with its value ([#752](https://github.com/jerrykuku/luci-theme-argon/issues/752)).
 - Restore white text on OpenClash primary buttons and selected tabs in light mode ([#753](https://github.com/jerrykuku/luci-theme-argon/issues/753)).
 
-使用 v3.1.0 或更高版本的用户可在 **系统 → Argon 主题设置 → 主题更新** 中检查并安装本版。
+使用固件原生 APK 或 OPKG 包管理器安装本版。
 
-From v3.1.0 or later, open **System → Argon Config → Theme updates** to check for and install this release.
+Install this release with your firmware's native APK or OPKG package manager.
 
 [中文安装说明](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.2/README_ZH.md#安装) · [English installation guide](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.2/README.md#install)
 
@@ -39,9 +39,9 @@ From v3.1.0 or later, open **System → Argon Config → Theme updates** to chec
 - Restore spacing between legacy forms and their Save & Apply, Save, and Reset buttons ([#749](https://github.com/jerrykuku/luci-theme-argon/issues/749)).
 - Remove the page-wide focus outline that appeared after clicking the dashboard and pressing a key, and restore spacing on the ShadowsocksR status page ([#750](https://github.com/jerrykuku/luci-theme-argon/issues/750)).
 
-从 v3.1.0 及以上版本，可在 **系统 → Argon 主题设置 → 主题更新** 中检查并安装本版。
+使用固件原生 APK 或 OPKG 包管理器安装本版。
 
-From v3.1.0 or later, open **System → Argon Config → Theme updates** to check for and install this release.
+Install this release with your firmware's native APK or OPKG package manager.
 
 [中文安装说明](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.1/README_ZH.md#安装) · [English installation guide](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.1/README.md#install)
 
@@ -64,9 +64,9 @@ From v3.1.0 or later, open **System → Argon Config → Theme updates** to chec
 - Improve narrow-screen wireless details, keyboard navigation, forced colors and text contrast with custom theme colors. Browsers refresh Argon scripts and styles after upgrades.
 - Store Unsplash and Wallhaven keys separately. Existing Unsplash configurations migrate automatically. Unassigned keys stay local in `legacy_wallpaper_api_key`. Tagged Wallhaven sources use `wallhaven_api_key`.
 
-从 v3.1.0 及以上版本，可在 **系统 → Argon 主题设置 → 主题更新** 中检查并安装本版。
+使用固件原生 APK 或 OPKG 包管理器安装本版。
 
-From v3.1.0 or later, open **System → Argon Config → Theme updates** to check for and install this release.
+Install this release with your firmware's native APK or OPKG package manager.
 
 [中文安装说明](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.0/README_ZH.md#安装) · [English installation guide](https://github.com/jerrykuku/luci-theme-argon/blob/v3.2.0/README.md#install)
 
@@ -118,9 +118,9 @@ From v3.1.0 or later, open **System → Argon Config → Theme updates** to chec
 
 ### Upgrade notes / 升级说明
 
-Users on v3.1.0 can upgrade through **System → Argon Config → Theme updates**. Users on v3.0.0 or earlier must install v3.1.1 manually once. Online installation updates the theme package and preserves settings; install separate translation packages in the usual way.
+Users on v3.1.0 can upgrade manually. Users on v3.0.0 or earlier must install v3.1.1 manually once. Installing the theme updates the theme package and preserves settings; install separate translation packages in the usual way.
 
-v3.1.0 用户可通过**系统 → Argon 配置 → 主题更新**升级。v3.0.0 及更早版本用户需先手动安装一次 v3.1.1。在线安装更新主题主包并保留设置；独立语言包仍按原方式安装。
+v3.1.0 用户可手动升级。v3.0.0 及更早版本用户需先手动安装一次 v3.1.1。安装主题主包并保留设置；独立语言包仍按原方式安装。
 
 ### Installation / 安装说明
 
@@ -185,9 +185,9 @@ For an existing configuration plugin, install this release's empty `luci-app-arg
 
 ### Upgrade notes / 升级说明
 
-**First upgrade:** users on v3.0.0 or earlier must install v3.1.0 manually once. Later releases can be installed through Theme updates. Online installation updates the theme package; install separate translation packages in the usual way.
+**First upgrade:** users on v3.0.0 or earlier must install v3.1.0 manually once. Later releases can be installed manually. Installing the theme updates the theme package; install separate translation packages in the usual way.
 
-**首次升级：** v3.0.0 及更早版本用户需先手动安装一次 v3.1.0，之后可使用主题更新功能在线升级。在线安装仅更新主题主包，独立语言包仍按原方式安装。
+**首次升级：** v3.0.0 及更早版本用户需先手动安装一次 v3.1.0，之后可手动升级。安装仅更新主题主包，独立语言包仍按原方式安装。
 
 ### Installation / 安装说明
 

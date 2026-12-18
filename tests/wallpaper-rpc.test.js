@@ -92,6 +92,19 @@ test('cold wallpaper requests use TLS despite a non-SSL wget, then reuse the cac
 	}
 });
 
+test('wallhaven URLs outside the trusted image host are discarded', t => {
+	for (const body of [
+		{ data: [{ path: 'http://w.wallhaven.cc/full/fixture.jpg' }] },
+		{ data: [{ path: 'https://evil.example/full/fixture.jpg' }] },
+		{ data: [{ path: 'file:///tmp/fixture.jpg' }] },
+		{ data: [{ path: 'https://w.wallhaven.cc.evil.example/full/fixture.jpg' }] }
+	]) {
+		const f = fixture(t);
+		assert.deepEqual(f.call('wallhaven', body), { url: '' });
+		assert.equal(fs.readFileSync(f.cache, 'utf8'), '');
+	}
+});
+
 test('source deployments use uclient-fetch when the standalone TLS binary is absent', t => {
 	const f = fixture(t);
 	fs.unlinkSync(f.ssl);

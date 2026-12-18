@@ -63,7 +63,8 @@ fetch_pic_url() {
 	wallhaven)
 		fetch_url \
 			"https://wallhaven.cc/api/v1/search?resolutions=1920x1080&sorting=random" |
-			jsonfilter -qe "@.data[0].path"
+			jsonfilter -qe "@.data[0].path" |
+			grep -E '^https://w\.wallhaven\.cc/'
 		;;
 	wallhaven_*)
 		local tag_id="${WEB_PIC_SRC#wallhaven_}"
@@ -72,7 +73,8 @@ fetch_pic_url() {
 		[ -z "$API_KEY" ] || API_KEY="apikey=$API_KEY&"
 		fetch_url \
 			"https://wallhaven.cc/api/v1/search?${API_KEY}q=id%3A${tag_id}&${use_reso}=1920x1080&sorting=random" |
-			jsonfilter -qe '@.data[0].path'
+			jsonfilter -qe '@.data[0].path' |
+			grep -E '^https://w\.wallhaven\.cc/'
 		;;
 	esac
 }

@@ -41,7 +41,7 @@ It also supports automatic and manual switching between light and dark modes.
 - Sign-in loads a smaller stylesheet. Online wallpapers refresh in the background and fall back to your local media if the image fails.
 - Keyboard navigation, high-contrast controls and wireless details work better on small screens.
 
-From v3.1.0 or later, open **System → Argon Config → Theme updates**, select **Check for updates**, then **Update now**. On v3.0.0 or earlier, install v3.2.2 manually once to enable future online updates. See the [release notes](RELEASE.md).
+Install the package matching your firmware's package manager; see the [release notes](RELEASE.md).
 
 ## 3.0 highlights
 
@@ -99,11 +99,9 @@ Local image and video backgrounds are supported, along with Bing, Unsplash and W
 
 On upgrade, an old shared key is migrated to `unsplash_api_key` when the configured source is Unsplash or an Unsplash collection. Otherwise the old value is kept locally as `legacy_wallpaper_api_key`. Confirm which service issued it before re-entering it. Tagged Wallhaven sources configured through UCI use `wallhaven_api_key`.
 
-Under **Theme updates**, check the latest stable release, read its release notes and download the package matching your firmware's package manager.
+Download the release package matching your firmware's package manager from the [release page](RELEASE.md) and install it with the native APK or OPKG package manager. The theme and its matching language packages must come from the same release. Installing the theme preserves your Argon configuration.
 
-When a newer version is available, choose **Update now** and confirm to install the theme using the firmware’s native APK or OPKG package manager, preserving your Argon configuration. The page shows download, verification and installation status plus installation logs, and resumes monitoring after a page refresh. Reload the page after installation. The updater downloads and verifies the theme and matching packages for your existing Argon translations before installing them. It also installs the configured LuCI language when that translation is available. Automatic installation requires matching release packages and SHA256 digests and does not downgrade the theme. If verified metadata is missing for an existing translation, update the theme and language packages manually from the same release.
-
-Translations bundled into a firmware's theme package, such as KWRT's Chinese catalog, are preserved during the first upgrade to official packages, including upgrades started by an older updater. A separately installed language package can then take ownership of the catalog.
+Translations bundled into a firmware's theme package, such as KWRT's Chinese catalog, are preserved during the first upgrade to official packages. A separately installed language package can then take ownership of the catalog.
 
 When building firmware, stop including the old standalone `luci-app-argon-config` plugin alongside the theme: its files conflict with the integrated settings. See [Build with OpenWrt](docs/DEVELOPMENT.md#build-with-openwrt) for existing build scripts.
 
