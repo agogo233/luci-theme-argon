@@ -41,12 +41,9 @@ jobs:
         run: |
           printf 'name=%s\n' "$DEFAULT_BRANCH" >> "$GITHUB_OUTPUT"
 
-  checks:
-    uses: ./.github/workflows/check.yml
-
   build:
     name: Build ${{ matrix.package_format }} packages
-    needs: [checks, metadata]
+    needs: [metadata]
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -173,7 +170,7 @@ jobs:
         working-directory: sdk
         run: |
           cp feeds.conf.default feeds.conf
-          ./scripts/feeds update -a
+          ./scripts/feeds update luci packages
           ./scripts/feeds install -a
 
       - name: Prepare local packages

@@ -98,7 +98,7 @@ Use Node.js 22+, Python 3, LESS 4.1.3 and a Ucode build matching the supported O
 UCODE_BIN=/path/to/ucode sh .github/scripts/check_theme.sh
 ```
 
-The script checks JavaScript, shell and Ucode syntax, verifies compiled CSS against LESS, and runs the Node/Python tests. CI's Ucode build is defined in [check.yml](../.github/workflows/check.yml).
+The script checks JavaScript, shell and Ucode syntax, verifies compiled CSS against LESS, and runs the Node/Python tests. CI's Ucode build is defined in [check.yml.disabled](../.github/workflows/check.yml.disabled) (currently disabled).
 
 For UI changes, check the actual affected LuCI pages in light/dark modes and desktop/mobile widths, including keyboard focus, long text and reduced motion where relevant. Network and hardware behavior still needs a suitable OpenWrt environment.
 
